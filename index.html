@@ -1,5 +1,6 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<script>document.documentElement.classList.add("js")</script>
 <title>Arcadian | Capital Markets &amp; Trading Technology</title>
 <meta name="description" content="Arcadian Consulting LLC advises on institutional trading platforms, OMS/EMS architecture, execution systems, and platform modernization and migration.">
 <style>
@@ -82,14 +83,92 @@ footer .bottom{border-top:1px solid rgba(255,255,255,.14);margin-top:32px;paddin
 .lead-card p{color:#3C4658;margin:0 0 14px;font-size:16px;line-height:1.65}
 .lead-card p:last-child{margin-bottom:0}
 @media(max-width:860px){.lead-grid{grid-template-columns:1fr}}
-</style></head><body id="top"><a class="skip" href="#main">Skip to content</a>
+
+/* ---- v2 header: true 3-zone grid (brand | centered links | CTA) ---- */
+header.site{border-bottom:1px solid transparent;background:rgba(255,255,255,.92);transition:background .25s ease,border-color .25s ease,box-shadow .25s ease}
+header.site::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;background:var(--line)}
+header.site.scrolled{background:rgba(255,255,255,.82);-webkit-backdrop-filter:saturate(180%) blur(14px);backdrop-filter:saturate(180%) blur(14px);box-shadow:0 1px 0 rgba(31,42,68,.04),0 6px 20px rgba(31,42,68,.06)}
+header.site .wrap{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:80px;gap:24px}
+header.site .logo{justify-self:start}
+header.site nav{justify-self:center;gap:32px}
+header.site .nav-cta{justify-self:end}
+.nav-cta{padding:10px 20px}
+.menu-btn{display:none;justify-self:end;width:44px;height:44px;border:1px solid var(--line);border-radius:4px;background:#fff;padding:0;cursor:pointer;align-items:center;justify-content:center;flex-direction:column;gap:5px}
+.menu-btn span{display:block;width:20px;height:2px;background:var(--navy);border-radius:2px;transition:transform .25s ease,opacity .2s ease}
+.menu-btn[aria-expanded="true"] span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.menu-btn[aria-expanded="true"] span:nth-child(2){opacity:0}
+.menu-btn[aria-expanded="true"] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.mobile-menu{display:none}
+section[id],.hero{scroll-margin-top:80px}
+@media (max-width:860px){section[id],.hero{scroll-margin-top:72px}}
+
+/* ---- v2 hero balance ---- */
+.hero{padding:80px 0}
+.hero .eyebrow,.sec-head .eyebrow{padding-left:.18em} /* offset trailing letter-spacing so tracked caps sit optically centered */
+.hero .mark{display:block;margin:0 auto 26px}
+
+/* ---- v2 governance: boxed, equal-height pillars ---- */
+.gov{gap:24px}
+.gov-item{background:#fff;border:1px solid var(--line);border-top:3px solid var(--accent);border-radius:4px;padding:26px 28px 28px}
+
+/* ---- v2 scroll reveal (only active when JS runs) ---- */
+.js .reveal{opacity:0;transform:translateY(14px);transition:opacity 600ms cubic-bezier(.22,1,.36,1),transform 600ms cubic-bezier(.22,1,.36,1);transition-delay:var(--d,0ms);will-change:opacity,transform}
+.js .reveal.in{opacity:1;transform:none}
+.js .hero .hi{opacity:0;transform:translateY(14px);animation:heroIn 700ms cubic-bezier(.22,1,.36,1) forwards;animation-delay:var(--d,0ms)}
+@keyframes heroIn{to{opacity:1;transform:none}}
+
+@media (max-width:860px){
+  header.site .wrap{grid-template-columns:1fr auto;height:72px}
+  header.site nav,header.site .nav-cta{display:none}
+  .menu-btn{display:flex}
+  .logo img{height:42px}
+  .mobile-menu{display:block;position:absolute;left:0;right:0;top:100%;background:#fff;border-bottom:1px solid var(--line);box-shadow:0 12px 24px rgba(31,42,68,.08);padding:8px 24px 20px}
+  .mobile-menu[hidden]{display:none}
+  .mobile-menu a{display:block;text-align:center;padding:14px 0;color:var(--navy);text-decoration:none;font-size:16px;font-weight:500;border-bottom:1px solid var(--line)}
+  .mobile-menu a.btn{display:block;margin-top:16px;border-bottom:1px solid var(--navy);color:#fff;padding:12px 0}
+  .hero{padding:56px 0 60px}
+  .hero .mark{width:170px;height:auto;margin-bottom:20px}
+  .gov-item{padding:22px 22px 24px}
+  section{padding:64px 0}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .js .reveal,.js .reveal.in{opacity:1;transform:none;transition:none}
+  .js .hero .hi{opacity:1;transform:none;animation:none}
+  .menu-btn span{transition:none}
+}
+
+/* ---- v2 logo: the logo file has ~39% blank padding each side; crop it so the visible mark sits on the left rail ---- */
+header.site .logo{display:block;overflow:hidden;height:48px;width:calc(48px * 126 / 120)}
+header.site .logo img{height:48px;width:auto;max-width:none;margin-left:calc(-48px * 224 / 120)}
+@media (max-width:860px){
+  header.site .logo{height:42px;width:calc(42px * 126 / 120)}
+  header.site .logo img{height:42px;margin-left:calc(-42px * 224 / 120)}
+  footer .ftop{flex-direction:column;align-items:center;text-align:center;gap:24px}
+  footer .fnav{justify-content:center}
+}
+/* no-JS mobile: show the links inline instead of a dead menu button */
+</style><noscript><style>
+@media (max-width:860px){
+  header.site .wrap{grid-template-columns:1fr;height:auto;justify-items:center;padding-top:14px;padding-bottom:14px;gap:10px}
+  header.site .logo{justify-self:center}
+  header.site nav{display:flex!important;flex-wrap:wrap;justify-content:center;gap:8px 20px}
+  header.site .nav-cta{display:inline-block!important;justify-self:center}
+  .menu-btn{display:none!important}
+}
+</style></noscript>
+</head><body id="top"><a class="skip" href="#main">Skip to content</a>
 <header class="site"><div class="wrap">
 <a class="logo" href="#top"><img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAkACQAAD/4QCMRXhpZgAATU0AKgAAAAgABQESAAMAAAABAAEAAAEaAAUAAAABAAAASgEbAAUAAAABAAAAUgEoAAMAAAABAAIAAIdpAAQAAAABAAAAWgAAAAAAAACQAAAAAQAAAJAAAAABAAOgAQADAAAAAQABAACgAgAEAAAAAQAAAj6gAwAEAAAAAQAAAHgAAAAA/+0AOFBob3Rvc2hvcCAzLjAAOEJJTQQEAAAAAAAAOEJJTQQlAAAAAAAQ1B2M2Y8AsgTpgAmY7PhCfv/AABEIAHgCPgMBIgACEQEDEQH/xAAfAAABBQEBAQEBAQAAAAAAAAAAAQIDBAUGBwgJCgv/xAC1EAACAQMDAgQDBQUEBAAAAX0BAgMABBEFEiExQQYTUWEHInEUMoGRoQgjQrHBFVLR8CQzYnKCCQoWFxgZGiUmJygpKjQ1Njc4OTpDREVGR0hJSlNUVVZXWFlaY2RlZmdoaWpzdHV2d3h5eoOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4eLj5OXm5+jp6vHy8/T19vf4+fr/xAAfAQADAQEBAQEBAQEBAAAAAAAAAQIDBAUGBwgJCgv/xAC1EQACAQIEBAMEBwUEBAABAncAAQIDEQQFITEGEkFRB2FxEyIygQgUQpGhscEJIzNS8BVictEKFiQ04SXxFxgZGiYnKCkqNTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqCg4SFhoeIiYqSk5SVlpeYmZqio6Slpqeoqaqys7S1tre4ubrCw8TFxsfIycrS09TV1tfY2dri4+Tl5ufo6ery8/T19vf4+fr/2wBDAAICAgICAgMCAgMFAwMDBQYFBQUFBggGBgYGBggKCAgICAgICgoKCgoKCgoMDAwMDAwODg4ODg8PDw8PDw8PDw//2wBDAQICAgQEBAcEBAcQCwkLEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBD/3QAEACT/2gAMAwEAAhEDEQA/AP38ooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKOB1oAKaQc1A91DG6xuwDOcKCeScE4HrwDXI6j8SPAOkXsum6r4j06yu4CBJDNdwxyISAfmVmBHBzz2rSnRnN2gm2RKpGO7O1AOadWCviXQnsYdTTULZrO5AMUwmQxSA8gq+drDjsa2o5UkXcpBFTKDW6GpJ7ElFHWipKCiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigD//0P38ooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKjkI28+op+RXBfEfxjZeBPBOq+KrwjbYwsyA/xSdEUfVsVtQoTqTjTgrtuyMq9aNOEqktlqfD37Svxx1DR/ihoeleHZv3XheZbm4CHiWZ8Zjb2CdvevHv23vBNprdp4d+PPhlPMsNcgjt7wxjgPtJidsf7IMf1Ar551fVL3XdVu9a1JzJe30rzOx5y7ktjA/ED2r7R/Z/udP+LPws8S/AXxDNiQwvLYl+discgr/wBc5MMPqa/oTG8ORyfDYbG0I3dOyn5qW7fo7H5FlOfSxmKrUKj0lt6r/gGX+yL40HxH+Fer/CHUpt2reHB9q052PzNAxPy577XBH0YV95fCfxJJrvhxbW8P+macfJkB6kD7pPuR1r8Mvhh4v174A/GS01PUIWhm0e6e01GD+9CSY5l98DLLjPOD0r9jIb218I/EKz1uwkD6H4pjWRXU/Jukxgj8Tu/4FXx/G2RxjWfsV7lRc8e1/tJd9Efa5Li5OCct1oz6XHSlpiMpHBp9fkieh9aFFFFMAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigD//R/fyiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiikJ4NAEW70Hc1+bv7aHxG+2ahZfDiwkzDZgXN3g8FyP3aH6D5vbivvrxj4nsfB/hjUvE2ouEt9PheUk98DgfUngV+JNzNr3xP8dNMFNxqXiC9wFGTgyNwPXCjH4V+n+F2SRq4mWOrfBSV/K//APz/j3NZU6McLS+KZ9BfAr4CD4jeA/E/iHUkKPLCbbTGIx++T5mce24BM+59K8I8AeKtS+GPxAsNe8sxy6XcFLiLoWjzskjP4fqK/Z/wL4RsPBPhDTfC2njMdjCsZYdWfqzH3LZP41+aP7W/wAOR4T8fDxRp8Wyw8Q5kOB8q3KLiRf+BcN9Sa+r4W4tWZZhiMJiX+7q3UV+H9eZ89nvDLwWEo4mh8cLX+ev/AOP/bk+HVrBr+lfGLw3ibSPFUKeayDK/aFXKPn/AKaJj8RXsn7MfjE/Ff4IXXgS+l83XfBZ3WxP32tTkx478Y2k+oFL8JVsPjv8BvEPwT1d/wDiZ6TH52nyHqAp3w47/K42nj7rDvxXxD8AfiDffBT4x2F/qpa2tUmfT9TibgCJnMblv9x/m/CrWBqYjA1svn/GwzvHu4/8FaHvYbFxc6eIh8NVfcz9x/hl4m/4SPwxbySvuurUCGYd9ycZ/ECvSMggV83aVNF4F+JDwowXR/EaiSFhymW5Ujt1OPoRX0apzxjHSvxPNcMqdTnh8Mldfr9z0PuMFVco2e6JqKKK846wooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigD/9L9/KKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKYzcEU41heIdatNA0i91rUGCWtjC80hJ/hQZNOMbtRXUmpLli5PofCn7afxG8q2sfhvp82GnxdXgU8hRxGp+v3j7V5t+yJ4e8PHxRe+OfEd/a2iaYPJtFnmjQmZx8zgE9AuRn1r5t8d+KNS8c+LtT8V3quX1CZnUEZ2x5IRRjsFrkAk4AARxjvgn8Oe1f1Dl3C6jkay+FVRlLVvT7j8ExueSlmTxU6bko6Ja/efvEvjjwV216wHf/j5i/8Aiq8Y+Plp4I+I/wAONR0aDWrCTULcfabQi5iyJoxwB838QyK/IULcdxJ+RoxPjbtk4Oc7TXy+C8KYUK0K1PFq8Xfb/gnuYrj6denKlUw7tLTqelfBz4gXHw48f6X4lRsWyv5V0vZreT5W/wC+RyPpWl+2/wDDG38L+Prbx/oUQOj+MIzOWX7guhzJ+EgIYe+a8g8uUDIjfI5+6e1fcvhiyf8AaF/Zp1f4d3qebr/hYK9kzj5v3QLQ88dQCh59/avqOKJU8FjcPmcZJr4J67p9fkcPCFedSFTAyTXWPkzT+A3jU/F34BR2Uk5l8ReBSqMesjwAZjb1OVGPqtfcHgHxKnijw7aagxBuF/dzD0kXr+Y5r8SP2WPiPc/Cf4u2Y1RJIdM1UnTr9WU/J5jYQnGR+7kA/An1r9aPCsj+BfiHd+GmGNO1fE1vz8qk8DHX1xX5PxrlNOnWqUqbVn78fR/FH5PU/SsoxcpqM2tdmfRlFMU55p9fmp9KFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAf//T/fyiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKTPNGc9KLgB7VVuLW2vIXt7qNZoZBhkcBlI9CD1FWsZxntzSBAPxpegM5j/hEPC/8A0B7P/vxH/wDE0v8AwiPhfvo9n/34j/8Aia6bFGK1+sVP5vxZh9Vpfyo5r/hEPC3/AEBrP/vxH/8AE0f8Ih4W/wCgPZ/9+I//AImulxQKPrNT+b8WP6tS/lX3HMHwh4XI/wCQNZ/9+I//AImrthoek6WXbTLOG0MmNxijVNwHY7QM/jWzgkY6UpFS605K0mCw9NO8Yq5y58F+EZHMr6JZM7EsWNtGTknOc7eua3HsLN5EleBGePAUlQSuOmDjirgHFAzih1JvVyLVOK0SAZFOopCcVJYtFICaOaAFooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKAP/1P38ooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKSlprZ4obA43x3430D4c+FtS8aeKLj7NpWlRebO4G5gMgDCjqSTge9T+DfGOh+PfDGm+L/DVwLnTNViWeB8bSVbswPQgggjsRXzF+0Vn4i/ET4ffAiACa11K7/trWExkfYNOwyo/oJJdo9yB2yKX9meZfAniXx78Abhiv8AwjGoNf6WGP3tL1L97GFGOfLfcp7DIxivQeDisPzr4t/kc3t37Tl6HpHxS/aS+G/wf1+z8N+L3vDf3sBuY47W1e4zEG2ZJTpzT/hp+0p8Kfivq0mgeFtUddVRGkNndwvbXBRerKkgBYDvivLPEh0yL9tTQW1Rolhbwdd487aFyLyMj73Ga5j9oCbwjdfGD4OW/gpraTxfH4giZzZspmXTAp+0+aU52FccHvXTHA05KMUndq9+hzuvO712Z9heN/H/AIT+HHh+48T+M9Si0zTbfAaWU4yx6Kg6sx7AZNeE+Ev2yvgl4t1638PR393pVxeuI7WTUbSS1hnZjhQkj8ZJ6bsZrhfHOhWXxW/a50TwT4oUXWg+CdE/tlLNxmGe9uZvLVnQ8MI1GRmvrHXvAPgrxPZ21hr+i2l9b2ckcsKSxKRG8TBkKemCB0rklSpUoxU022r6HRzzk3y9DqfPCqXY8D9B7/ga8x+F/wAZvAnxeg1abwRem8Gi3TWd1lSpSVcnj1Bxwe9cd+0146u/APwf1i50YbtZ1fZpWmov3mu74+SmP90Et+FeBeCfCkH7NXxr8E+HrUFdD8d6HHpNw/O3+2LAeakh4HzSqXHXJq8Pg4zpOT+LW3y3JrYhxqJdD61+Knxc8JfBvw7D4n8aSSxWU9xHar5MZlcyyglQFHPavGdL/bZ+A+o30VheajeaR5zbFm1Cyltod2cYLsMDn14rC/bWQP4N8EqwyD4u0YHPQjze9fTviXwJ4O8W6Pd6F4i0i2vrK8Ro5Y5IlbKsMHBxkHnIxRGNGNGE6l7yv+A51Jub5eh0aarZy6adVhlWW1MRmEiEMrIBu3KRwRjpXM/D/wCIPh/4meFbbxj4VkeXTLtpVjaRDGxaJzG3B7ZBr5j/AGU7jUNN8A+O/hpeXD3kHgHWtR0i0mkbcxto1zGCT2UHAFbn7EuB+zf4eIwv76/PHA5u5anE4T2cZPqnb7wp4jmcT2Lxp8Z/AfgDxZ4b8GeJ7/7NqnimVorJApIJUhcu38I3EDJ716iHOcmvzN8X+BZv2i9X+L3xCscyP4XRNH8NScnbdaWy3M8qHsWlUJkdRmvuH4MePYvid8L/AA5426TalaI069Nlwg2zKfdZAwqsbglTgpR32fzHRrtya+4s/D34t+DPihHqzeEbzz20O9ksLtHGx45omKnIP8JxlT3rRuPiN4ct/iFbfDGSV/7cutPbU40CHZ9mWQxFt/TO4YxX5K/CifxB8FNU1z9ovSpJLjw2/inVNK8TWq5IjtPtBMV2qjk+UThv04r7TfUrDW/20vC+q6ZMtxaXXgWSWKReQ6PeuQQR2NdeMyuNOpJQ1SX5Ixhirx13ufawOaWmr0p1eGd4UUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAf/V/fyiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAqB2I49eKnpjxq4wRQB+cvhj4Taz+0B8UPHHxe1PXNW8LwQ3p0XSfsbm2kksrP77NkZ2vJkj1IzU2p/CjVf2ffjL4I+J9nreqeJrTW7g6Dq73jmeSKG4Gbd+OdiSDLHtX6ILEFGAcUrQhsc16f9q1E7La1reRyPCLfqfBvxc+EugfFn9qzQdL8YafcXWiReFbmTzI3eFFnW6UIDIhH8LE4z+FZvhz4U6J+zX+0Zp2paDpBn8LeOrf7DFcyBribTr+LLBfMJYrHOO/AzxX6CLCinPf6UNCpOen4Uf2rU5VD7NrWKeGW63ufGnx58O+OfAvxJ0D9ob4daU+vvplo+ma1psR/fXGns28PF6vG3OO9U7b9r0eMb7T9B+F3gXWdX1e6niS4S8gNnBaRbh5rySNx8q5wB1Nfa5jGAMU0W6AkjqfasIYmLgo1I3srIbou7cXufDHxt8J6l8d/jj4c+Fy3V7pWieE7KTW7u9tflYXshCWqxyEYJQAn8a5H40fsva/ovgmfxx4f8aa54g17wm6arp9teT+dGZ7Zgxwv94puUexxX6K+QoI4z+FOeIMMAcGuinmtSCjCGiXT8yZ4WMrt7s+A/2pvFMni34HfD/x9YaddSwya5o+pyW8UTyTRxofMkUoBuyuCORW3qf7ZVlq1lJY/DLwNr+va9OCtrDNZtbQeY3AMkr8KB1+gr7g+zx9wD9RSmFCd2AD64qFjIcihKN7Xt8w+ryve580fAL4Ya38NPhfqMfi6RbnxP4ilvNW1Zkzt+1XQLFF9Qo49zXi/wAHvEms/DL9iaXWo7C4/tezi1Fba28tvNa4nupEhAXGfvODn0r7/wDLA4FN+zpjA47VMsfKTk5K92n9xbobWPgT4a/sd32j+CNLhn8e69pd5dQi5u4LS52Qi6uAHlwPTeTnNdL+zBour/CXxt46+BF8bm60rTpo9Y0m7nXPmQXw/eqXHBZZBkj1ya+2RGoGD3pogXOQaqeaVJqUamqf4ERwqTUlufFH7KnhWPU/hr498PeKdPL2up+JtbSSCdCvmwzSY6MOjdj+VeOfAr4Y+Ovhd+1gPCmuedfeG9F0C6g0W9YEj7FJciZYmfpuRnIx6Cv06WGNAQMDNHkKCGHUcfhVrNZr2ltpIUsInbyJU6Zp1HSivLOsKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKAP/W/fyiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKAP/2Q==" alt="Arcadian"></a>
-<nav aria-label="Main"><a href="#top">Home</a><a href="#engage">How We Engage</a><a href="#governance">Governance</a><a href="#leadership">Leadership</a><a class="btn" href="#contact">Contact us</a></nav>
-</div></header>
+<nav aria-label="Main"><a href="#top">Home</a><a href="#engage">How We Engage</a><a href="#governance">Governance</a><a href="#leadership">Leadership</a></nav>
+<a class="btn nav-cta" href="#contact">Contact us</a>
+<button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="mobile-menu"><span></span><span></span><span></span></button>
+</div>
+<div class="mobile-menu" id="mobile-menu" hidden><a href="#top">Home</a><a href="#engage">How We Engage</a><a href="#governance">Governance</a><a href="#leadership">Leadership</a><a class="btn" href="#contact">Contact us</a></div>
+</header>
 <main id="main">
 <section class="hero"><div class="wrap">
-<svg width="220" height="196" viewBox="0 0 250 222" aria-hidden="true" style="display:block;margin:0 auto 22px">
+<svg class="mark" width="220" height="196" viewBox="0 0 250 222" aria-hidden="true">
 <defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EAF1F8"/><stop offset="1" stop-color="#F8FAFC"/></linearGradient></defs>
 <polygon points="125,6 244,216 6,216" fill="url(#g)" stroke="#2F5D8C" stroke-width="11" stroke-linejoin="miter"/>
 <polygon points="125,44 212,200 38,200" fill="none" stroke="#1F2A44" stroke-width="2"/>
@@ -201,4 +280,47 @@ footer .bottom{border-top:1px solid rgba(255,255,255,.14);margin-top:32px;paddin
 </div>
 <div class="bottom">© 2026 Arcadian Consulting LLC · arcadianconsulting.net</div>
 </div></footer>
+<script>
+(function(){
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var header = document.querySelector('header.site');
+  function onScroll(){ if(header) header.classList.toggle('scrolled', window.scrollY > 24); }
+  onScroll(); window.addEventListener('scroll', onScroll, {passive:true});
+
+  var btn = document.querySelector('.menu-btn'), menu = document.getElementById('mobile-menu');
+  function closeMenu(){ if(!menu) return; menu.hidden = true; btn.setAttribute('aria-expanded','false'); }
+  if(btn && menu){
+    btn.addEventListener('click', function(){ var open = menu.hidden; menu.hidden = !open; btn.setAttribute('aria-expanded', String(open)); });
+    menu.addEventListener('click', function(e){ if(e.target.closest('a')) closeMenu(); });
+    document.addEventListener('keydown', function(e){ if(e.key === 'Escape') closeMenu(); });
+    window.addEventListener('resize', function(){ if(window.innerWidth > 860) closeMenu(); });
+  }
+
+  // Hero entrance: staggered, immediate
+  var heroBits = document.querySelectorAll('.hero .wrap > *');
+  heroBits.forEach(function(el,i){ el.classList.add('hi'); el.style.setProperty('--d', (i*90)+'ms'); });
+
+  // Section reveals
+  var groups = ['.sec-head', '.imgband', 'footer .ftop'];
+  var singles = [];
+  groups.forEach(function(sel){ document.querySelectorAll(sel).forEach(function(el){ singles.push(el); }); });
+  singles.forEach(function(el){ el.classList.add('reveal'); });
+  ['.grid3', '.gov', '.lead-grid', '.grid4'].forEach(function(sel){
+    document.querySelectorAll(sel).forEach(function(g){
+      Array.prototype.forEach.call(g.children, function(c,i){ c.classList.add('reveal'); c.style.setProperty('--d', (i*90)+'ms'); });
+    });
+  });
+  var items = document.querySelectorAll('.reveal');
+  function showAll(){ items.forEach(function(el){ el.classList.add('in'); }); }
+  if(reduce || !('IntersectionObserver' in window)){ showAll(); return; }
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(en){ if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); } });
+  }, {threshold:0.12, rootMargin:'0px 0px -6% 0px'});
+  items.forEach(function(el){ io.observe(el); });
+  // Anchor jumps: reveal anything already scrolled past
+  window.addEventListener('scroll', function(){
+    items.forEach(function(el){ if(!el.classList.contains('in') && el.getBoundingClientRect().bottom < 0) el.classList.add('in'); });
+  }, {passive:true});
+})();
+</script>
 </body></html>
