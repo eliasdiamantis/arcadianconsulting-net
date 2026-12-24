@@ -306,10 +306,11 @@ footer{border-top:1px solid rgba(255,255,255,.14)}
 <h1>Tell us where your trading technology needs to change.</h1>
 <p class="lead">Tell us what you are working on. We will tell you honestly whether we can help.</p>
 </div>
-<form class="inquiry" id="inquiry" action="https://formsubmit.co/info@arcadianconsulting.net" method="POST" novalidate>
-<input type="hidden" name="_subject" value="Arcadian Consulting — Website Inquiry">
-<input type="hidden" name="_template" value="table">
-<input type="text" name="_honey" class="honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+<form class="inquiry" id="inquiry" action="https://api.web3forms.com/submit" method="POST" novalidate>
+<input type="hidden" name="access_key" value="e8a65928-7cdd-47ec-83c6-498ebe1d6746">
+<input type="hidden" name="subject" value="Arcadian Consulting — Website Inquiry">
+<input type="hidden" name="from_name" value="Arcadian Consulting Website">
+<input type="checkbox" name="botcheck" class="honey" tabindex="-1" autocomplete="off" aria-hidden="true">
 <fieldset class="pgroup">
 <legend>Focus area <span class="opt">(select all that apply)</span></legend>
 <div class="pills cols3">
@@ -419,29 +420,32 @@ footer{border-top:1px solid rgba(255,255,255,.14)}
       if(!ok) bad.push(el);
     });
     if(bad.length){ setStatus('Please enter your name and a valid work email.', 'err'); bad[0].focus(); return; }
-    var honey = form.querySelector('[name="_honey"]');
+    var botcheck = form.querySelector('[name="botcheck"]');
+    var workEmail = document.getElementById('f-email').value.trim();
     function picked(n){ return Array.prototype.map.call(form.querySelectorAll('input[name="' + n + '"]:checked'), function(i){ return i.value; }).join(', ') || 'Not specified'; }
     var payload = {
-      'Name': document.getElementById('f-name').value.trim(),
-      'Work email': document.getElementById('f-email').value.trim(),
-      'Firm': document.getElementById('f-firm').value.trim() || '—',
+      access_key: 'e8a65928-7cdd-47ec-83c6-498ebe1d6746',
+      subject: 'Arcadian Consulting — Website Inquiry',
+      from_name: 'Arcadian Consulting Website',
+      replyto: workEmail,
+      botcheck: botcheck ? botcheck.checked : false,
+      name: document.getElementById('f-name').value.trim(),
+      email: workEmail,
+      Firm: document.getElementById('f-firm').value.trim() || '—',
       'Focus area': picked('Focus area'),
       'Engagement type': picked('Engagement type'),
-      'Timeline': picked('Timeline'),
-      'Context': document.getElementById('f-msg').value.trim() || '—',
-      _subject: 'Arcadian Consulting — Website Inquiry',
-      _template: 'table',
-      _honey: honey ? honey.value : ''
+      Timeline: picked('Timeline'),
+      Context: document.getElementById('f-msg').value.trim() || '—'
     };
     btn.disabled = true; var label = btn.textContent; btn.textContent = 'Sending…';
     setStatus('', '');
-    fetch('https://formsubmit.co/ajax/info@arcadianconsulting.net', {
+    fetch('https://api.web3forms.com/submit', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
       body: JSON.stringify(payload)
     }).then(function(res){
       return res.json().catch(function(){ return {}; }).then(function(data){
-        if(res.ok && String(data.success) !== 'false'){
+        if(res.ok && data.success === true){
           form.reset();
           setStatus('Thank you — your inquiry has been sent to our team.', 'ok');
         } else { setStatus(fallback, 'err'); }
