@@ -107,6 +107,20 @@ section[id],.hero{scroll-margin-top:80px}
 .hero .eyebrow,.sec-head .eyebrow{padding-left:.18em} /* offset trailing letter-spacing so tracked caps sit optically centered */
 .hero .mark{display:block;margin:0 auto 26px}
 
+/* ---- v4 centered card headers (consistent page theme) ---- */
+.card .num,.card h3,.gov-item h3{text-align:center}
+.card .num{padding-left:.15em}
+
+/* ---- v4b form contrast (Arcadian blue surface, pills, and inputs) ---- */
+#contact{background:#E8EFF7;border-top:1px solid #D3DFEC}
+#contact .inquiry{background:#FFFFFF;border:1px solid #C2D2E4;border-top:4px solid var(--accent);box-shadow:0 14px 36px rgba(31,42,68,.09)}
+#contact .inquiry .pill span{background:#E9F1FA;border-color:#B8CEE4;color:var(--navy);font-weight:600}
+#contact .inquiry .pill:hover span{background:#DAE8F6;border-color:var(--accent)}
+#contact .inquiry .pill input:checked + span{background:var(--navy);border-color:var(--navy);color:#fff;box-shadow:0 4px 12px rgba(31,42,68,.18)}
+#contact .inquiry input[type=text],#contact .inquiry input[type=email],#contact .inquiry textarea{background:#F4F8FC;border-color:#B8CBE0}
+#contact .inquiry input[type=text]:focus,#contact .inquiry input[type=email]:focus,#contact .inquiry textarea:focus{background:#FFFFFF;border-color:var(--accent);box-shadow:0 0 0 3px rgba(47,93,140,.18)}
+#contact .inquiry .details{border-top-color:#D3DFEC}
+
 /* ---- v2 governance: boxed, equal-height pillars ---- */
 .gov{gap:24px}
 .gov-item{background:#fff;border:1px solid var(--line);border-top:3px solid var(--accent);border-radius:4px;padding:26px 28px 28px}
@@ -148,6 +162,106 @@ header.site .logo img{height:48px;width:auto;max-width:none;margin-left:calc(-48
   footer .fnav{justify-content:center}
 }
 /* no-JS mobile: show the links inline instead of a dead menu button */
+
+/* ---- v3 contact form ---- */
+.inquiry{max-width:760px;margin:40px auto 0;background:#fff;border:1px solid var(--line);border-top:4px solid var(--navy);border-radius:4px;padding:36px 40px 32px;text-align:left}
+.honey{display:none!important}
+.inquiry .fgrid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 24px}
+.inquiry .field{display:flex;flex-direction:column;min-width:0}
+.inquiry .field.full{grid-column:1 / -1}
+.inquiry label{font-size:14px;font-weight:600;color:var(--navy);margin:0 0 8px;line-height:1.3}
+.inquiry .req{color:var(--accent)}
+.inquiry .opt{color:var(--muted);font-weight:400}
+.inquiry input,.inquiry select,.inquiry textarea{width:100%;font:inherit;font-size:16px;color:var(--text);background:#fff;border:1px solid #C9D4E2;border-radius:3px;padding:11px 14px;line-height:1.4;transition:border-color .15s ease,box-shadow .15s ease}
+.inquiry textarea{resize:vertical;min-height:124px;display:block}
+.inquiry input:focus,.inquiry select:focus,.inquiry textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(47,93,140,.15)}
+.inquiry .sel{position:relative}
+.inquiry .sel::after{content:"";position:absolute;right:16px;top:50%;width:8px;height:8px;border-right:2px solid var(--navy);border-bottom:2px solid var(--navy);transform:translateY(-70%) rotate(45deg);pointer-events:none}
+.inquiry select{appearance:none;-webkit-appearance:none;padding-right:40px;cursor:pointer}
+.inquiry .invalid{border-color:#B23A3A}
+.form-actions{display:flex;justify-content:center;margin-top:28px}
+.form-actions .btn{cursor:pointer;font:inherit;font-size:15px;font-weight:500;min-width:180px;text-align:center}
+.form-actions .btn[disabled]{opacity:.7;cursor:progress}
+.form-status{margin:16px 0 0;text-align:center;font-size:15px;min-height:0}
+.form-status:empty{display:none}
+.form-status.ok{color:#1F6B3A;font-weight:600}
+.form-status.err{color:#8A2E2E}
+.form-direct{margin:14px 0 0;text-align:center;font-size:15px;color:var(--muted)}
+
+/* ---- v4 click-to-select pills ---- */
+.inquiry{max-width:820px}
+.inquiry .pgroup{border:0;margin:0 0 26px;padding:0;min-width:0}
+.inquiry .pgroup legend{font-size:14px;font-weight:600;color:var(--navy);margin:0 0 12px;padding:0;line-height:1.3;float:left;width:100%}
+.inquiry .pgroup legend + .pills{clear:both}
+.inquiry .pills{display:grid;gap:10px}
+.inquiry .pills.cols3{grid-template-columns:repeat(6,minmax(0,1fr))}
+.inquiry .pills.cols3 .pill{grid-column:span 2}
+.inquiry .pills.cols3 .pill:nth-child(4){grid-column:2 / span 2}
+.inquiry .pills.cols4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.inquiry .pill{position:relative;display:block;min-width:0}
+.inquiry .pill input{position:absolute;inset:0;width:100%;height:100%;margin:0;padding:0;opacity:0;cursor:pointer;border:0;box-shadow:none}
+.inquiry .pill span{display:flex;align-items:center;justify-content:center;text-align:center;min-height:48px;height:100%;padding:9px 12px;border:1px solid #C9D4E2;border-radius:3px;background:#fff;color:var(--navy);font-size:15px;font-weight:500;line-height:1.3;transition:background .15s ease,border-color .15s ease,color .15s ease}
+.inquiry .pill:hover span{border-color:var(--accent);background:#F5F8FC}
+.inquiry .pill input:checked + span{background:var(--navy);border-color:var(--navy);color:#fff}
+.inquiry .pill input:checked + span::before{content:"";flex:none;width:6px;height:11px;margin-right:8px;border-right:2px solid #fff;border-bottom:2px solid #fff;transform:translateY(-1px) rotate(45deg)}
+.inquiry .pill input:focus-visible + span{outline:2px solid var(--accent);outline-offset:2px}
+.inquiry .details{border-top:1px solid var(--line);padding-top:26px}
+.inquiry textarea{min-height:96px}
+.inquiry textarea::placeholder{color:#8A96A8}
+@media (max-width:860px){
+  .inquiry .pills.cols3,.inquiry .pills.cols4{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .inquiry .pills.cols3 .pill,.inquiry .pills.cols3 .pill:nth-child(4){grid-column:auto}
+  .inquiry .pills.cols3 .pill:nth-child(5),.inquiry .pills.cols3 .pill:nth-child(3):last-child{grid-column:1 / -1}
+  .inquiry .pill span{min-height:46px;font-size:14px;padding:8px 8px}
+  .inquiry .pgroup{margin-bottom:22px}
+  .inquiry .details{padding-top:22px}
+}
+@media (max-width:360px){
+  .inquiry .pills.cols3,.inquiry .pills.cols4{grid-template-columns:1fr}
+  .inquiry .pills.cols3 .pill:nth-child(5),.inquiry .pills.cols3 .pill:nth-child(3):last-child{grid-column:auto}
+}
+
+/* ---- v4 client pills: 4 shades of Arcadian blue ---- */
+#clients .client-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+#clients .client-pill{display:flex;align-items:center;justify-content:center;min-height:76px;padding:20px;line-height:1.35}
+#clients .client-pill:nth-child(1){background:#1F2A44;border-color:#1F2A44;color:#fff}
+#clients .client-pill:nth-child(2){background:#2B4A73;border-color:#2B4A73;color:#fff}
+#clients .client-pill:nth-child(3){background:#2F5D8C;border-color:#2F5D8C;color:#fff}
+#clients .client-pill:nth-child(4){background:#4F77A1;border-color:#4F77A1;color:#fff}
+#clients .client-pill:nth-child(5){background:#A9C3DD;border-color:#9BB8D6;color:#1F2A44}
+#clients .client-pill:nth-child(6){background:#D6E4F2;border-color:#B9CDE3;color:#1F2A44}
+@media (max-width:860px){
+  #clients .client-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  #clients .client-pill{padding:16px 10px;font-size:15px;min-height:72px}
+}
+
+/* ---- v3 footer: 3-zone grid mirroring the header ---- */
+footer{padding:44px 0}
+footer .fbar{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:24px}
+footer .fbrand{justify-self:start;display:flex;flex-direction:column;align-items:center;gap:10px}
+footer .fname{font-size:14px}
+footer .flogo{background:#fff;display:block;padding:8px 10px;border-radius:4px;margin:0;line-height:0}
+footer .flogo .crop{display:block;overflow:hidden;height:40px;width:calc(40px * 165 / 127)}
+footer .flogo img{height:40px;width:auto;max-width:none;display:block;margin-left:calc(-40px * 292 / 127)}
+footer .fname{color:#fff;font-weight:600;margin:0;white-space:nowrap}
+footer .fnav{justify-self:center;display:flex;gap:22px;flex-wrap:nowrap}
+footer .fnav a{white-space:nowrap}
+footer .fmeta{justify-self:end;text-align:right}
+footer .fcopy{font-size:13px;color:#9AA8BC;margin-top:4px}
+@media (max-width:860px){
+  .inquiry{padding:28px 20px 26px;margin-top:32px}
+  .inquiry .fgrid2{grid-template-columns:1fr;gap:18px}
+  footer{padding:40px 0 32px}
+  footer .fbar{grid-template-columns:1fr;justify-items:center;gap:22px;text-align:center}
+  footer .fbrand{justify-self:center;flex-direction:column;gap:12px}
+  footer .fnav{justify-self:center;flex-wrap:wrap;justify-content:center;gap:12px 24px}
+  footer .fmeta{justify-self:center;text-align:center}
+}
+@media (min-width:861px) and (max-width:1240px){
+  footer .fbar{grid-template-columns:1fr;justify-items:center;gap:20px;text-align:center}
+  footer .fbrand{justify-self:center}
+  footer .fmeta{justify-self:center;text-align:center}
+}
 </style><noscript><style>
 @media (max-width:860px){
   header.site .wrap{grid-template-columns:1fr;height:auto;justify-items:center;padding-top:14px;padding-bottom:14px;gap:10px}
@@ -256,10 +370,12 @@ header.site .logo img{height:48px;width:auto;max-width:none;margin-left:calc(-48
 <p class="eyebrow">Who we work with</p>
 <h2>Built for institutional trading firms</h2>
 </div>
-<div class="grid4">
+<div class="grid4 client-grid">
 <div class="client-pill">Mid-Size Broker-Dealers</div>
 <div class="client-pill">Hedge Funds</div>
-<div class="client-pill">Prop Shops</div>
+<div class="client-pill">Principal Trading Firms</div>
+<div class="client-pill">Electronic Market Makers</div>
+<div class="client-pill">Quantitative Trading Firms</div>
 <div class="client-pill">Family Offices</div>
 </div>
 </div></section>
@@ -269,16 +385,56 @@ header.site .logo img{height:48px;width:auto;max-width:none;margin-left:calc(-48
 <p class="eyebrow">Contact</p>
 <h2>Tell us where your trading technology needs to change.</h2>
 <p class="lead">Tell us what you are working on. We will tell you honestly whether we can help.</p>
-<div class="actions"><a class="btn" href="mailto:info@arcadianconsulting.net">Email info@arcadianconsulting.net</a></div>
 </div>
+<form class="inquiry" id="inquiry" action="https://formsubmit.co/info@arcadianconsulting.net" method="POST" novalidate>
+<input type="hidden" name="_subject" value="Arcadian Consulting — Website Inquiry">
+<input type="hidden" name="_template" value="table">
+<input type="text" name="_honey" class="honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+<fieldset class="pgroup">
+<legend>Focus area <span class="opt">(select all that apply)</span></legend>
+<div class="pills cols3">
+<label class="pill"><input type="checkbox" name="Focus area" value="OMS / EMS Modernization"><span>OMS / EMS Modernization</span></label>
+<label class="pill"><input type="checkbox" name="Focus area" value="Execution &amp; Market Data"><span>Execution &amp; Market Data</span></label>
+<label class="pill"><input type="checkbox" name="Focus area" value="Platform Consolidation / Retirement"><span>Platform Consolidation / Retirement</span></label>
+<label class="pill"><input type="checkbox" name="Focus area" value="Program Governance &amp; Delivery"><span>Program Governance &amp; Delivery</span></label>
+<label class="pill"><input type="checkbox" name="Focus area" value="Architecture Review"><span>Architecture Review</span></label>
+</div>
+</fieldset>
+<fieldset class="pgroup">
+<legend>Engagement type</legend>
+<div class="pills cols4">
+<label class="pill"><input type="radio" name="Engagement type" value="Assessment"><span>Assessment</span></label>
+<label class="pill"><input type="radio" name="Engagement type" value="Build"><span>Build</span></label>
+<label class="pill"><input type="radio" name="Engagement type" value="Retainer"><span>Retainer</span></label>
+<label class="pill"><input type="radio" name="Engagement type" value="Not sure yet"><span>Not sure yet</span></label>
+</div>
+</fieldset>
+<fieldset class="pgroup">
+<legend>Timeline</legend>
+<div class="pills cols3">
+<label class="pill"><input type="radio" name="Timeline" value="Immediate (&lt; 30 days)"><span>Immediate (&lt; 30 days)</span></label>
+<label class="pill"><input type="radio" name="Timeline" value="This quarter"><span>This quarter</span></label>
+<label class="pill"><input type="radio" name="Timeline" value="Planning ahead"><span>Planning ahead</span></label>
+</div>
+</fieldset>
+<div class="fgrid2 details">
+<div class="field"><label for="f-name">Name <span class="req" aria-hidden="true">*</span></label><input id="f-name" name="Name" type="text" autocomplete="name" required></div>
+<div class="field"><label for="f-email">Work email <span class="req" aria-hidden="true">*</span></label><input id="f-email" name="Work email" type="email" autocomplete="email" required></div>
+<div class="field full"><label for="f-firm">Firm <span class="opt">(optional)</span></label><input id="f-firm" name="Firm" type="text" autocomplete="organization"></div>
+<div class="field full"><label for="f-msg">Context <span class="opt">(optional)</span></label><textarea id="f-msg" name="Context" rows="3" placeholder="Optional — share a line or two if helpful"></textarea></div>
+</div>
+<div class="form-actions"><button class="btn" type="submit">Send inquiry</button></div>
+<p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+<p class="form-direct">Or email <a href="mailto:info@arcadianconsulting.net">info@arcadianconsulting.net</a> directly.</p>
+</form>
 </div></section>
 </main>
 <footer><div class="wrap">
-<div class="ftop">
-<div><div class="flogo"><img src="data:image/jpeg;base64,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8888888888888888888888888888888rA2m088888888888888888888888888888888888888888tVHtVU88888888888888888888888888888888888888888sx95zf8APPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPOdMcPdecfu9fPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPONkK8RLLpM8U/PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPDDLDDDLDDDHPPPPPPPPPPPPPPPPPPP/EAB0RAQEBAAMBAAMAAAAAAAAAAAERACExUGFAQWD/2gAIAQMBAT8Q/HvnIB0MwnpynmOQO3Iq7etW7jrKldmgvlLC7nThgAPXzS20g/f3htOnyiKt8d8d8cg6nCQ8hArkBcFZkmQFwiXA15mizIGa8zxaWG5paNMHldUBilHW4kGiKYWa6v8ABf/EACERAQACAQQCAwEAAAAAAAAAAAEAETEhQWFxUFFgkfDR/9oACAECAQE/EPgoplw4lsVStNHffjENYMzayZnqtz/YNHl72jotvFVekd01xdRq8y7LSXbNjqGE9B62fFOQyT9CfgT9CEm6k3beIdwG+2CXBLg2jMWWZiUtwTqYMDBFBfhUlWYKK9yne8zSvpCKrjSKBab3S4ovcCS/Evw9z7b8C//EACgQAQACAQIEBwADAQAAAAAAAAEAETEhQVFh0fBgcYGRobHBEHDh8f/aAAgBAQABPxD+ilqUnMJWAfDTq0pc+UtqoJdF/j6hpd6X8x6QVdQt13D0YlzdrvH/AGHhnNDWDnYekRgEDZInIVBkOfIkblvadPMYqmgUZPPmOkBCaaPB8MLpLardYjWWJd1ZrwWdPeqVFei/GwympKuxve+YI5vdrdPWLS2aLw2YrPCrAFuCam9leF3Y+rUsvGz7Zh/HtRhjPGg4JDyIbM2dGDVQGsgcyjailmmffMpkvTeZsw8KYQmpg1Z3GOwIDmwj/wDaGJK/KY+H8i+LfnlnrAbCF3DXQi1TSDgdvR+xBTZaGKckdwSseXhQWiCNgirJfkhiUvBamuYpzNT8Oqf8zqi7tBWHv/Fc1kG5yekuV1HFcMA0kArruPxgi2PoeG5L8JOJuN6uvAVO56J2fRO36J2/RO36J2/RKhVn4xLbtrVpWRqJQKnl5MQQX1FtWFA0X4TZUqVKlSpUqVKlf1Y4hD32r0F6HeYs2grd23PR0hK2ZkNXlL8cNSFOUA+boacSDhozUc14E4l7d09fSK560IRp8yKhXh3XHtHAIAuFxHCiwCkuuxzFPKPT23Y8OCF8eTDRc1EdnaKU3hrBrTnxFXWXWWo66wBgEHei4m3rRpzCOJOKgFtdPKKnsPx4JcMAVXYhOth8s7Dx/WVO1ECKa25afMYK4Pvl20QgrdYxAsXSxVPx8wlzcIFWne8EmlUTQhFGHns1+SpYSGhuWLv5/gmjyv2wKhcOaRp7sYsrluVn4H3THLUw3TveVByBJuFRX2GqWQrmwK1xZrNLrh2GfE/Xghi29BTmFyr7geHnN1avvCgiNtWz3zgmj7mgvWyUcKZhWRrMqA+r5cviTGRRnCvOYfit543wgqMwqt9yvyHdQgUVdMFGgRtK6l7cF04hUxxQgIMIu0o2XFRLbUc8gE0NYhrbUK5yzZtkUdIKlWosOp74mhykaAgfWM6PDSWqmG/r1XE9WFCUgH28EonqiGUlSkSUlIFRtKSpSVKQBEGUgBKQK/oP/9k=" alt="Arcadian"></div><div class="fname">Arcadian Consulting LLC</div><div><a href="mailto:info@arcadianconsulting.net">info@arcadianconsulting.net</a></div></div>
-<div class="fnav"><a href="#top">Home</a><a href="#engage">How We Engage</a><a href="#governance">Governance</a><a href="#leadership">Leadership</a><a href="#contact">Contact</a></div>
+<div class="fbar">
+<div class="fbrand"><a class="flogo" href="#top" aria-label="Arcadian home"><span class="crop"><img src="data:image/jpeg;base64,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8888888888888888888888888888888rA2m088888888888888888888888888888888888888888tVHtVU88888888888888888888888888888888888888888sx95zf8APPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPOdMcPdecfu9fPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPONkK8RLLpM8U/PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPDDLDDDLDDDHPPPPPPPPPPPPPPPPPPP/EAB0RAQEBAAMBAAMAAAAAAAAAAAERACExUGFAQWD/2gAIAQMBAT8Q/HvnIB0MwnpynmOQO3Iq7etW7jrKldmgvlLC7nThgAPXzS20g/f3htOnyiKt8d8d8cg6nCQ8hArkBcFZkmQFwiXA15mizIGa8zxaWG5paNMHldUBilHW4kGiKYWa6v8ABf/EACERAQACAQQCAwEAAAAAAAAAAAEAETEhQWFxUFFgkfDR/9oACAECAQE/EPgoplw4lsVStNHffjENYMzayZnqtz/YNHl72jotvFVekd01xdRq8y7LSXbNjqGE9B62fFOQyT9CfgT9CEm6k3beIdwG+2CXBLg2jMWWZiUtwTqYMDBFBfhUlWYKK9yne8zSvpCKrjSKBab3S4ovcCS/Evw9z7b8C//EACgQAQACAQIEBwADAQAAAAAAAAEAETEhQVFh0fBgcYGRobHBEHDh8f/aAAgBAQABPxD+ilqUnMJWAfDTq0pc+UtqoJdF/j6hpd6X8x6QVdQt13D0YlzdrvH/AGHhnNDWDnYekRgEDZInIVBkOfIkblvadPMYqmgUZPPmOkBCaaPB8MLpLardYjWWJd1ZrwWdPeqVFei/GwympKuxve+YI5vdrdPWLS2aLw2YrPCrAFuCam9leF3Y+rUsvGz7Zh/HtRhjPGg4JDyIbM2dGDVQGsgcyjailmmffMpkvTeZsw8KYQmpg1Z3GOwIDmwj/wDaGJK/KY+H8i+LfnlnrAbCF3DXQi1TSDgdvR+xBTZaGKckdwSseXhQWiCNgirJfkhiUvBamuYpzNT8Oqf8zqi7tBWHv/Fc1kG5yekuV1HFcMA0kArruPxgi2PoeG5L8JOJuN6uvAVO56J2fRO36J2/RO36J2/RKhVn4xLbtrVpWRqJQKnl5MQQX1FtWFA0X4TZUqVKlSpUqVKlf1Y4hD32r0F6HeYs2grd23PR0hK2ZkNXlL8cNSFOUA+boacSDhozUc14E4l7d09fSK560IRp8yKhXh3XHtHAIAuFxHCiwCkuuxzFPKPT23Y8OCF8eTDRc1EdnaKU3hrBrTnxFXWXWWo66wBgEHei4m3rRpzCOJOKgFtdPKKnsPx4JcMAVXYhOth8s7Dx/WVO1ECKa25afMYK4Pvl20QgrdYxAsXSxVPx8wlzcIFWne8EmlUTQhFGHns1+SpYSGhuWLv5/gmjyv2wKhcOaRp7sYsrluVn4H3THLUw3TveVByBJuFRX2GqWQrmwK1xZrNLrh2GfE/Xghi29BTmFyr7geHnN1avvCgiNtWz3zgmj7mgvWyUcKZhWRrMqA+r5cviTGRRnCvOYfit543wgqMwqt9yvyHdQgUVdMFGgRtK6l7cF04hUxxQgIMIu0o2XFRLbUc8gE0NYhrbUK5yzZtkUdIKlWosOp74mhykaAgfWM6PDSWqmG/r1XE9WFCUgH28EonqiGUlSkSUlIFRtKSpSVKQBEGUgBKQK/oP/9k=" alt="Arcadian"></span></a><div class="fname">Arcadian Consulting LLC</div></div>
+<nav class="fnav" aria-label="Footer"><a href="#top">Home</a><a href="#engage">How We Engage</a><a href="#governance">Governance</a><a href="#leadership">Leadership</a><a href="#contact">Contact</a></nav>
+<div class="fmeta"><a href="mailto:info@arcadianconsulting.net">info@arcadianconsulting.net</a><div class="fcopy">© 2026 Arcadian Consulting LLC</div></div>
 </div>
-<div class="bottom">© 2026 Arcadian Consulting LLC · arcadianconsulting.net</div>
 </div></footer>
 <script>
 (function(){
@@ -301,7 +457,7 @@ header.site .logo img{height:48px;width:auto;max-width:none;margin-left:calc(-48
   heroBits.forEach(function(el,i){ el.classList.add('hi'); el.style.setProperty('--d', (i*90)+'ms'); });
 
   // Section reveals
-  var groups = ['.sec-head', '.imgband', 'footer .ftop'];
+  var groups = ['.sec-head', '.imgband', '.inquiry', 'footer .fbar'];
   var singles = [];
   groups.forEach(function(sel){ document.querySelectorAll(sel).forEach(function(el){ singles.push(el); }); });
   singles.forEach(function(el){ el.classList.add('reveal'); });
@@ -321,6 +477,57 @@ header.site .logo img{height:48px;width:auto;max-width:none;margin-left:calc(-48
   window.addEventListener('scroll', function(){
     items.forEach(function(el){ if(!el.classList.contains('in') && el.getBoundingClientRect().bottom < 0) el.classList.add('in'); });
   }, {passive:true});
+})();
+</script>
+<script>
+(function(){
+  var form = document.getElementById('inquiry');
+  if(!form) return;
+  var btn = form.querySelector('button[type="submit"]');
+  var status = document.getElementById('form-status');
+  var fallback = 'Sorry — your inquiry could not be sent. Please email <a href="mailto:info@arcadianconsulting.net">info@arcadianconsulting.net</a> directly.';
+  function setStatus(html, cls){ status.className = 'form-status' + (cls ? ' ' + cls : ''); status.innerHTML = html; }
+  form.addEventListener('input', function(e){ if(e.target.classList) e.target.classList.remove('invalid'); });
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var bad = [];
+    ['f-name','f-email'].forEach(function(id){
+      var el = document.getElementById(id);
+      var ok = el.value.trim() !== '' && el.checkValidity();
+      el.classList.toggle('invalid', !ok);
+      if(!ok) bad.push(el);
+    });
+    if(bad.length){ setStatus('Please enter your name and a valid work email.', 'err'); bad[0].focus(); return; }
+    var honey = form.querySelector('[name="_honey"]');
+    function picked(n){ return Array.prototype.map.call(form.querySelectorAll('input[name="' + n + '"]:checked'), function(i){ return i.value; }).join(', ') || 'Not specified'; }
+    var payload = {
+      'Name': document.getElementById('f-name').value.trim(),
+      'Work email': document.getElementById('f-email').value.trim(),
+      'Firm': document.getElementById('f-firm').value.trim() || '—',
+      'Focus area': picked('Focus area'),
+      'Engagement type': picked('Engagement type'),
+      'Timeline': picked('Timeline'),
+      'Context': document.getElementById('f-msg').value.trim() || '—',
+      _subject: 'Arcadian Consulting — Website Inquiry',
+      _template: 'table',
+      _honey: honey ? honey.value : ''
+    };
+    btn.disabled = true; var label = btn.textContent; btn.textContent = 'Sending…';
+    setStatus('', '');
+    fetch('https://formsubmit.co/ajax/info@arcadianconsulting.net', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify(payload)
+    }).then(function(res){
+      return res.json().catch(function(){ return {}; }).then(function(data){
+        if(res.ok && String(data.success) !== 'false'){
+          form.reset();
+          setStatus('Thank you — your inquiry has been sent to our team.', 'ok');
+        } else { setStatus(fallback, 'err'); }
+      });
+    }).catch(function(){ setStatus(fallback, 'err'); })
+    .then(function(){ btn.disabled = false; btn.textContent = label; });
+  });
 })();
 </script>
 </body></html>
