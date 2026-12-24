@@ -193,10 +193,8 @@ header.site .logo img{height:48px;width:auto;max-width:none;margin-left:calc(-48
 .inquiry .pgroup{border:0;margin:0 0 26px;padding:0;min-width:0}
 .inquiry .pgroup legend{font-size:14px;font-weight:600;color:var(--navy);margin:0 0 12px;padding:0;line-height:1.3;float:left;width:100%}
 .inquiry .pgroup legend + .pills{clear:both}
-.inquiry .pills{display:grid;gap:10px}
-.inquiry .pills.cols3{grid-template-columns:repeat(6,minmax(0,1fr))}
-.inquiry .pills.cols3 .pill{grid-column:span 2}
-.inquiry .pills.cols3 .pill:nth-child(4){grid-column:2 / span 2}
+.inquiry .pills{display:grid;gap:12px}
+.inquiry .pills.cols3{grid-template-columns:repeat(3,minmax(0,1fr))}
 .inquiry .pills.cols4{grid-template-columns:repeat(4,minmax(0,1fr))}
 .inquiry .pill{position:relative;display:block;min-width:0}
 .inquiry .pill input{position:absolute;inset:0;width:100%;height:100%;margin:0;padding:0;opacity:0;cursor:pointer;border:0;box-shadow:none}
@@ -209,16 +207,15 @@ header.site .logo img{height:48px;width:auto;max-width:none;margin-left:calc(-48
 .inquiry textarea{min-height:96px}
 .inquiry textarea::placeholder{color:#8A96A8}
 @media (max-width:860px){
-  .inquiry .pills.cols3,.inquiry .pills.cols4{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-  .inquiry .pills.cols3 .pill,.inquiry .pills.cols3 .pill:nth-child(4){grid-column:auto}
-  .inquiry .pills.cols3 .pill:nth-child(5),.inquiry .pills.cols3 .pill:nth-child(3):last-child{grid-column:1 / -1}
-  .inquiry .pill span{min-height:46px;font-size:14px;padding:8px 8px}
-  .inquiry .pgroup{margin-bottom:22px}
+  .inquiry .pills.cols3{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .inquiry .pills.cols3.cols3-single{grid-template-columns:1fr;gap:10px}
+  .inquiry .pills.cols4{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .inquiry .pill span{min-height:48px;font-size:14px;padding:8px 10px}
+  .inquiry .pgroup{margin-bottom:18px;padding:16px 14px}
   .inquiry .details{padding-top:22px}
 }
 @media (max-width:360px){
   .inquiry .pills.cols3,.inquiry .pills.cols4{grid-template-columns:1fr}
-  .inquiry .pills.cols3 .pill:nth-child(5),.inquiry .pills.cols3 .pill:nth-child(3):last-child{grid-column:auto}
 }
 
 /* ---- v4 client pills: 4 shades of Arcadian blue ---- */
@@ -270,11 +267,37 @@ footer .fcopy{font-size:13px;color:#9AA8BC;margin-top:4px}
 .contact-page .sec-head{margin-bottom:40px}
 #contact.contact-page{background:#E8EFF7;border-top:0}
 #contact.contact-page .inquiry{background:#FFFFFF;border:1px solid #C2D2E4;border-top:4px solid var(--accent);box-shadow:0 14px 36px rgba(31,42,68,.09);margin-top:0}
-#contact.contact-page .inquiry .pill span{background:#E9F1FA;border-color:#B8CEE4;color:var(--navy);font-weight:600}
-#contact.contact-page .inquiry .pill:hover span{background:#DAE8F6;border-color:var(--accent)}
-#contact.contact-page .inquiry .pill input:checked + span{background:var(--navy);border-color:var(--navy);color:#fff;box-shadow:0 4px 12px rgba(31,42,68,.18)}
-#contact.contact-page .inquiry input[type=text],#contact.contact-page .inquiry input[type=email],#contact.contact-page .inquiry textarea{background:#F4F8FC;border-color:#B8CBE0}
-#contact.contact-page .inquiry input[type=text]:focus,#contact.contact-page .inquiry input[type=email]:focus,#contact.contact-page .inquiry textarea:focus{background:#FFFFFF;border-color:var(--accent);box-shadow:0 0 0 3px rgba(47,93,140,.18)}
+#contact.contact-page .inquiry .pgroup{padding:20px 22px 22px;border-radius:6px;margin-bottom:20px;border:1px solid #D5E0EC;background:#F8FAFD}
+#contact.contact-page .inquiry .pgroup legend{text-align:center;font-size:13px;letter-spacing:.12em;text-transform:uppercase;margin:0 0 14px;font-weight:700}
+#contact.contact-page .inquiry .pgroup legend .opt{text-transform:none;letter-spacing:0;font-weight:500;font-size:13px;color:var(--muted)}
+#contact.contact-page .inquiry .pill span{min-height:54px;padding:10px 14px;font-weight:600;border-radius:4px}
+
+/* Focus area — Arcadian Blue */
+#contact.contact-page .inquiry .pg-focus{background:#F3F8FD;border-color:#C5D9EE;border-left:4px solid #2F5D8C}
+#contact.contact-page .inquiry .pg-focus legend{color:#1F456B}
+#contact.contact-page .inquiry .pg-focus .pill span{background:#E3EFFB;border-color:#9EC0E2;color:#1A3554}
+#contact.contact-page .inquiry .pg-focus .pill:hover span{background:#D2E5F8;border-color:#2F5D8C}
+#contact.contact-page .inquiry .pg-focus .pill input:checked + span{background:#2F5D8C;border-color:#2F5D8C;color:#fff;box-shadow:0 4px 12px rgba(47,93,140,.22)}
+
+/* Engagement type — Deep Slate Teal */
+#contact.contact-page .inquiry .pg-engage{background:#F2F9F7;border-color:#BDDAD4;border-left:4px solid #1F645E}
+#contact.contact-page .inquiry .pg-engage legend{color:#184E49}
+#contact.contact-page .inquiry .pg-engage .pill span{background:#E1F1EE;border-color:#94C4BC;color:#143D39}
+#contact.contact-page .inquiry .pg-engage .pill:hover span{background:#CFE8E3;border-color:#1F645E}
+#contact.contact-page .inquiry .pg-engage .pill input:checked + span{background:#1F645E;border-color:#1F645E;color:#fff;box-shadow:0 4px 12px rgba(31,100,94,.22)}
+
+/* Timeline — Institutional Indigo Slate */
+#contact.contact-page .inquiry .pg-timeline{background:#F5F4FB;border-color:#CCC7E6;border-left:4px solid #433C7A}
+#contact.contact-page .inquiry .pg-timeline legend{color:#322C5E}
+#contact.contact-page .inquiry .pg-timeline .pill span{background:#EAE7F7;border-color:#B1A9DC;color:#27224D}
+#contact.contact-page .inquiry .pg-timeline .pill:hover span{background:#DCD7F2;border-color:#433C7A}
+#contact.contact-page .inquiry .pg-timeline .pill input:checked + span{background:#433C7A;border-color:#433C7A;color:#fff;box-shadow:0 4px 12px rgba(67,60,122,.22)}
+
+/* Data-entry fields: light yellow for Name, Work email, Firm (optional) */
+#contact.contact-page .inquiry input[type=text],#contact.contact-page .inquiry input[type=email]{background:#FFFBE6;border-color:#DFC873;color:#111111}
+#contact.contact-page .inquiry input[type=text]:focus,#contact.contact-page .inquiry input[type=email]:focus{background:#FFFDF2;border-color:#C5A53A;box-shadow:0 0 0 3px rgba(205,172,58,.22)}
+#contact.contact-page .inquiry textarea{background:#F4F8FC;border-color:#B8CBE0}
+#contact.contact-page .inquiry textarea:focus{background:#FFFFFF;border-color:var(--accent);box-shadow:0 0 0 3px rgba(47,93,140,.18)}
 #contact.contact-page .inquiry .details{border-top-color:#D3DFEC}
 footer{border-top:1px solid rgba(255,255,255,.14)}
 @media (max-width:860px){
@@ -311,7 +334,7 @@ footer{border-top:1px solid rgba(255,255,255,.14)}
 <input type="hidden" name="subject" value="Arcadian Consulting — Website Inquiry">
 <input type="hidden" name="from_name" value="Arcadian Consulting Website">
 <input type="checkbox" name="botcheck" class="honey" tabindex="-1" autocomplete="off" aria-hidden="true">
-<fieldset class="pgroup">
+<fieldset class="pgroup pg-focus">
 <legend>Focus area <span class="opt">(select all that apply)</span></legend>
 <div class="pills cols3">
 <label class="pill"><input type="checkbox" name="Focus area" value="OMS / EMS Modernization"><span>OMS / EMS Modernization</span></label>
@@ -322,7 +345,7 @@ footer{border-top:1px solid rgba(255,255,255,.14)}
 <label class="pill"><input type="checkbox" name="Focus area" value="Architecture Review"><span>Architecture Review</span></label>
 </div>
 </fieldset>
-<fieldset class="pgroup">
+<fieldset class="pgroup pg-engage">
 <legend>Engagement type</legend>
 <div class="pills cols4">
 <label class="pill"><input type="radio" name="Engagement type" value="Assessment"><span>Assessment</span></label>
@@ -331,9 +354,9 @@ footer{border-top:1px solid rgba(255,255,255,.14)}
 <label class="pill"><input type="radio" name="Engagement type" value="Not sure yet"><span>Not sure yet</span></label>
 </div>
 </fieldset>
-<fieldset class="pgroup">
+<fieldset class="pgroup pg-timeline">
 <legend>Timeline</legend>
-<div class="pills cols3">
+<div class="pills cols3 cols3-single">
 <label class="pill"><input type="radio" name="Timeline" value="Immediate (&lt; 30 days)"><span>Immediate (&lt; 30 days)</span></label>
 <label class="pill"><input type="radio" name="Timeline" value="This quarter"><span>This quarter</span></label>
 <label class="pill"><input type="radio" name="Timeline" value="Planning ahead"><span>Planning ahead</span></label>
