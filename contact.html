@@ -299,6 +299,34 @@ footer{border-top:1px solid rgba(255,255,255,.14)}
   .contact-page{padding:48px 0 60px}
   .contact-page h1{font-size:32px}
 }
+
+/* ---- v6 contact page spacing: strict 8px scale, compact form ---- */
+.contact-page{padding:32px 0 48px}
+.contact-page .sec-head{margin-bottom:24px}
+.contact-page .sec-head .eyebrow{margin-bottom:8px}
+.contact-page h1{margin-bottom:8px}
+#contact.contact-page .inquiry{padding:24px 32px}
+#contact.contact-page .inquiry .pgroup{padding:16px;margin-bottom:16px}
+#contact.contact-page .inquiry .pgroup legend{margin:0 0 8px}
+#contact.contact-page .inquiry .pills{gap:8px}
+#contact.contact-page .inquiry .pill span{min-height:40px;padding:8px 12px}
+#contact.contact-page .inquiry .details{padding-top:16px;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+#contact.contact-page .inquiry .details .field.full{grid-column:1 / -1}
+#contact.contact-page .inquiry label{margin:0 0 4px}
+#contact.contact-page .inquiry input[type=text],#contact.contact-page .inquiry input[type=email],#contact.contact-page .inquiry textarea{padding:8px 12px}
+#contact.contact-page .inquiry textarea{min-height:80px}
+#contact.contact-page .inquiry .form-actions{margin-top:16px}
+#contact.contact-page .inquiry .form-status{margin:8px 0 0}
+#contact.contact-page .inquiry .form-direct{margin:8px 0 0}
+@media (max-width:860px){
+  .contact-page{padding:24px 0 32px}
+  .contact-page .sec-head{margin-bottom:24px}
+  #contact.contact-page .inquiry{padding:16px}
+  #contact.contact-page .inquiry .pgroup{padding:16px;margin-bottom:16px}
+  #contact.contact-page .inquiry .pills.cols3,#contact.contact-page .inquiry .pills.cols4,#contact.contact-page .inquiry .pills.cols3.cols3-single{gap:8px}
+  #contact.contact-page .inquiry .pill span{min-height:40px;padding:8px}
+  #contact.contact-page .inquiry .details{padding-top:16px;grid-template-columns:1fr;gap:16px}
+}
 </style><noscript><style>
 @media (max-width:860px){
   header.site .wrap{grid-template-columns:1fr;height:auto;justify-items:center;padding-top:14px;padding-bottom:14px;gap:10px}
@@ -360,7 +388,7 @@ footer{border-top:1px solid rgba(255,255,255,.14)}
 <div class="fgrid2 details">
 <div class="field"><label for="f-name">Name <span class="req" aria-hidden="true">*</span></label><input id="f-name" name="Name" type="text" autocomplete="name" required></div>
 <div class="field"><label for="f-email">Work email <span class="req" aria-hidden="true">*</span></label><input id="f-email" name="Work email" type="email" autocomplete="email" required></div>
-<div class="field full"><label for="f-firm">Firm <span class="opt">(optional)</span></label><input id="f-firm" name="Firm" type="text" autocomplete="organization"></div>
+<div class="field"><label for="f-firm">Firm <span class="opt">(optional)</span></label><input id="f-firm" name="Firm" type="text" autocomplete="organization"></div>
 <div class="field full"><label for="f-msg">Context <span class="opt">(optional)</span></label><textarea id="f-msg" name="Context" rows="3" placeholder="Optional — share a line or two if helpful"></textarea></div>
 </div>
 <div class="form-actions"><button class="btn" type="submit">Send inquiry</button></div>
