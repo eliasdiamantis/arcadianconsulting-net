@@ -272,32 +272,27 @@ footer .fcopy{font-size:13px;color:#9AA8BC;margin-top:4px}
 #contact.contact-page .inquiry .pgroup legend .opt{text-transform:none;letter-spacing:0;font-weight:500;font-size:13px;color:var(--muted)}
 #contact.contact-page .inquiry .pill span{min-height:54px;padding:10px 14px;font-weight:600;border-radius:4px}
 
-/* Focus area — Arcadian Blue */
-#contact.contact-page .inquiry .pg-focus{background:#F3F8FD;border-color:#C5D9EE;border-left:4px solid #2F5D8C}
-#contact.contact-page .inquiry .pg-focus legend{color:#1F456B}
-#contact.contact-page .inquiry .pg-focus .pill span{background:#E3EFFB;border-color:#9EC0E2;color:#1A3554}
-#contact.contact-page .inquiry .pg-focus .pill:hover span{background:#D2E5F8;border-color:#2F5D8C}
-#contact.contact-page .inquiry .pg-focus .pill input:checked + span{background:#2F5D8C;border-color:#2F5D8C;color:#fff;box-shadow:0 4px 12px rgba(47,93,140,.22)}
+/* Pill sections — institutional Arcadian palette (all three groups) */
+#contact.contact-page .inquiry .pg-focus,
+#contact.contact-page .inquiry .pg-engage,
+#contact.contact-page .inquiry .pg-timeline{background:#F6F9FC;border-color:#C9D6E4;border-left:4px solid #2F5D8C}
+#contact.contact-page .inquiry .pg-focus legend,
+#contact.contact-page .inquiry .pg-engage legend,
+#contact.contact-page .inquiry .pg-timeline legend{color:#1F2A44}
+#contact.contact-page .inquiry .pg-focus .pill span,
+#contact.contact-page .inquiry .pg-engage .pill span,
+#contact.contact-page .inquiry .pg-timeline .pill span{background:#FFFFFF;border-color:#C5D4E4;color:#1F2A44}
+#contact.contact-page .inquiry .pg-focus .pill:hover span,
+#contact.contact-page .inquiry .pg-engage .pill:hover span,
+#contact.contact-page .inquiry .pg-timeline .pill:hover span{background:#EAF2FA;border-color:#2F5D8C}
+#contact.contact-page .inquiry .pg-focus .pill input:checked + span,
+#contact.contact-page .inquiry .pg-engage .pill input:checked + span,
+#contact.contact-page .inquiry .pg-timeline .pill input:checked + span{background:#1F2A44;border-color:#1F2A44;color:#FFFFFF;box-shadow:0 4px 12px rgba(31,42,68,.18)}
 
-/* Engagement type — Deep Slate Teal */
-#contact.contact-page .inquiry .pg-engage{background:#F2F9F7;border-color:#BDDAD4;border-left:4px solid #1F645E}
-#contact.contact-page .inquiry .pg-engage legend{color:#184E49}
-#contact.contact-page .inquiry .pg-engage .pill span{background:#E1F1EE;border-color:#94C4BC;color:#143D39}
-#contact.contact-page .inquiry .pg-engage .pill:hover span{background:#CFE8E3;border-color:#1F645E}
-#contact.contact-page .inquiry .pg-engage .pill input:checked + span{background:#1F645E;border-color:#1F645E;color:#fff;box-shadow:0 4px 12px rgba(31,100,94,.22)}
-
-/* Timeline — Institutional Indigo Slate */
-#contact.contact-page .inquiry .pg-timeline{background:#F5F4FB;border-color:#CCC7E6;border-left:4px solid #433C7A}
-#contact.contact-page .inquiry .pg-timeline legend{color:#322C5E}
-#contact.contact-page .inquiry .pg-timeline .pill span{background:#EAE7F7;border-color:#B1A9DC;color:#27224D}
-#contact.contact-page .inquiry .pg-timeline .pill:hover span{background:#DCD7F2;border-color:#433C7A}
-#contact.contact-page .inquiry .pg-timeline .pill input:checked + span{background:#433C7A;border-color:#433C7A;color:#fff;box-shadow:0 4px 12px rgba(67,60,122,.22)}
-
-/* Data-entry fields: light yellow for Name, Work email, Firm (optional) */
-#contact.contact-page .inquiry input[type=text],#contact.contact-page .inquiry input[type=email]{background:#FFFBE6;border-color:#DFC873;color:#111111}
-#contact.contact-page .inquiry input[type=text]:focus,#contact.contact-page .inquiry input[type=email]:focus{background:#FFFDF2;border-color:#C5A53A;box-shadow:0 0 0 3px rgba(205,172,58,.22)}
-#contact.contact-page .inquiry textarea{background:#F4F8FC;border-color:#B8CBE0}
-#contact.contact-page .inquiry textarea:focus{background:#FFFFFF;border-color:var(--accent);box-shadow:0 0 0 3px rgba(47,93,140,.18)}
+/* Manual typing fields: warm yellow highlight for Name, Work email, Firm, Context */
+#contact.contact-page .inquiry input[type=text],#contact.contact-page .inquiry input[type=email],#contact.contact-page .inquiry textarea{background:#FFFBE6;border-color:#DFC873;color:#111111}
+#contact.contact-page .inquiry input[type=text]:focus,#contact.contact-page .inquiry input[type=email]:focus,#contact.contact-page .inquiry textarea:focus{background:#FFFDF2;border-color:#C5A53A;box-shadow:0 0 0 3px rgba(205,172,58,.22)}
+#contact.contact-page .inquiry textarea::placeholder{color:#4A5568}
 #contact.contact-page .inquiry .details{border-top-color:#D3DFEC}
 footer{border-top:1px solid rgba(255,255,255,.14)}
 @media (max-width:860px){
